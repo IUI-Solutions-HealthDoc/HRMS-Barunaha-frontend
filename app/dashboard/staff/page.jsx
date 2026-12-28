@@ -1711,7 +1711,7 @@ export default function StaffPage() {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                       <span style={{ fontWeight: 600, fontSize: 13 }}>{label}</span>
                       <span style={{ fontSize: 12, color: "var(--muted)" }}>
-                        Display: <b style={{ color: "var(--foreground)" }}>{taken} / {total}</b>
+                        Remaining: <b style={{ color: "var(--foreground)" }}>{Math.max(0, total - taken)} / {total}</b>
                       </span>
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -1742,7 +1742,7 @@ export default function StaffPage() {
                 );
               })}
               <p style={{ margin: "4px 0 0", fontSize: 11, color: "var(--muted)" }}>
-                Editing Taken Leaves increases used leaves (e.g. 4/10) without deducting total annual entitlement.
+                Enter the leaves already taken; the balance shows Remaining / Total (e.g. 4 taken of 10 shows 6 / 10).
               </p>
             </div>
           )}
